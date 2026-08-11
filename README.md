@@ -1,6 +1,6 @@
 # pendulum-3body-lfo
 
-A chaotic modulation source for Max for Live: four physically simulated systems driving three signal-rate modulation channels, each mappable to up to eight Live parameters.
+A chaotic modulation source for Max for Live: four physically simulated systems driving three signal-rate modulation channels.
 
 # Pendulum / 3-Body LFO — Max for Live
 
