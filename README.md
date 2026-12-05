@@ -46,7 +46,7 @@ and **Physics**.
 | :--- | :--- |
 | System | Double · Elastic · Triple · 3 Body · Kuramoto · Magnetic · Atwood · Bounce. Only that system's controls are shown |
 | Perpetual | On: no friction, and a little noise keeps the system moving forever. Off: the motion dies out with Damping |
-| Rate | Speed in Hz (0 pauses), or a note value from 1/32 to 32 Bars that follows Live's tempo (Hz / Sync button). In Sync, the system restarts whenever Live's transport starts |
+| Rate | How fast the outputs swing, in Hz (0 pauses). With **Sync**, a note value from 1/32 to 32 Bars at Live's tempo, and the system restarts when the transport starts |
 | Restart | Starts the system again from its initial position |
 
 **Physics**: the controls of each system and what its three outputs measure
@@ -73,7 +73,7 @@ parameter's value.
 * Red, green and blue are outputs 1, 2 and 3, as in the output rows.
 * The arcs show the arm angles in degrees, and the three bars at the bottom show the outputs.
 
-The equations of every system, the output conditioning and the full parameter list are in
+How the engine runs, the output conditioning and the full parameter list are in
 **[How it works](docs/THEORY.md)**.
 
 ## Credits
