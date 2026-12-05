@@ -22,7 +22,7 @@ exactly, and they never run away.
 3. Click **Map** on an output, then click a parameter in Live. The **≡** tab on the output opens
    all eight of its mappings.
 
-Tested on Ableton Live 12.4.1 (Windows 11).
+Tested on Ableton Live 12.4.1 (Windows 11): about 1% CPU usage.
 
 ## Controls
 
