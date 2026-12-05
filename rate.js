@@ -1,8 +1,11 @@
 // rate.js - [v8 rate.js] del Pendulum LFO
 // Rate in Hz oppure a tempo di Live (Hz / nota): calcola il simrate del motore
 // (secondi simulati per secondo) = frequenza voluta / frequenza propria del sistema,
-// e mostra il dial del modo attivo. Uscita "simrate <valore>" -> bus -> gen~.
-// Messaggi: hz <Hz>, div <indice>, mode <0 Hz | 1 tempo>, tempo <bpm>, sys <0..7>, bang (rilegge i dial).
+// e mostra il dial del modo attivo. Uscita "simrate <valore>" -> gen~.
+// A tempo, quando il transport di Live parte, il sistema riparte dalla posizione iniziale:
+// uscita "restart <n>" -> gen~ (n negativo e sempre nuovo, il pulsante Restart usa 1, 2, 3...).
+// Messaggi: hz <Hz>, div <indice>, mode <0 Hz | 1 tempo>, tempo <bpm>, sys <0..7>,
+// play <0 | 1> (transport, da plugsync~), bang (rilegge i dial).
 
 inlets = 1;
 outlets = 1;
@@ -28,7 +31,8 @@ function beats(i) {
 var SIMRATE_MAX = 60;
 
 // ---------------------------------------------------------------- stato
-var st = { hz: 1, div: 12, mode: 0, tempo: 120, sys: 0 };
+var st = { hz: 1, div: 12, mode: 0, tempo: 120, sys: 0, play: 0 };
+var rst = 0;               // ultimo restart mandato da qui: -1, -2, ...
 
 // frequenza voluta in Hz reali
 function target() {
@@ -79,6 +83,16 @@ function anything() {
         // plugsync~ lo manda a ogni giro del qmetro: si ricalcola solo se cambia
         case "tempo": if (v > 0 && v !== st.tempo) st.tempo = v; else return; break;
         case "sys": st.sys = Math.max(0, Math.min(FREF.length - 1, Math.round(v))); break;
+        // plugsync~ lo manda a ogni giro del qmetro: conta solo il passaggio da fermo a play
+        case "play":
+            v = v > 0.5 ? 1 : 0;
+            if (v === st.play) return;
+            st.play = v;
+            if (v && st.mode) {
+                rst -= 1;
+                outlet(0, "restart", rst);
+            }
+            return;
         default: return;
     }
     update();

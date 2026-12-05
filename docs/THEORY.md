@@ -50,8 +50,9 @@ simulated time):
 
 So 1 Hz means about one swing per second with the default physics in every system. The Hz value
 is nominal: longer arms, weaker gravity or heavier masses slow the system down, as they would in
-the real one. `simrate` is capped at 60. In Sync mode the tempo comes from `plugsync~`, so the
-rate follows tempo changes; it is not locked to the song position.
+the real one. `simrate` is capped at 60. In Sync mode the tempo comes from `plugsync~`, polled every
+10 ms, so the rate follows tempo changes, and the system restarts from its initial position
+whenever Live's transport starts. Every play therefore begins the same way.
 
 ---
 
@@ -338,8 +339,10 @@ any edited file there, then freeze and save the device again. The physics lives 
   or slower than the dial says, as a real one would.
 * The soft clip has a fixed gain, so the most energetic systems spend some time near the edges:
   Double and Triple about a quarter of the time in the top or bottom 5% of the range.
-* Sync follows Live's tempo but is not locked to the song position: two runs of the same set do
-  not line up beat for beat. Chaos would make them drift apart anyway.
+* Sync restarts the system when the transport starts, within about 10 ms, but does not follow
+  the song position afterwards: starting from bar 17 begins the motion from the start, not
+  where it would be at bar 17. With Perpetual on, the noise also makes two plays drift apart
+  after a while, as chaos would anyway.
 
 ---
 

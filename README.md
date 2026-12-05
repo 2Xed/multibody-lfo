@@ -46,7 +46,7 @@ and **Physics**.
 | :--- | :--- |
 | System | Double · Elastic · Triple · 3 Body · Kuramoto · Magnetic · Atwood · Bounce. Only that system's controls are shown |
 | Perpetual | On: no friction, and a little noise keeps the system moving forever. Off: the motion dies out with Damping |
-| Rate | Speed in Hz (0 pauses), or a note value from 1/32 to 32 Bars that follows Live's tempo (Hz / Sync button) |
+| Rate | Speed in Hz (0 pauses), or a note value from 1/32 to 32 Bars that follows Live's tempo (Hz / Sync button). In Sync, the system restarts whenever Live's transport starts |
 | Restart | Starts the system again from its initial position |
 
 **Physics**: the controls of each system and what its three outputs measure
